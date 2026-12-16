@@ -3,34 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Инструкция по КОМПАС-3D — скачать PDF</title>
+  <title>Инструкции по моделированию в КОМПАС-3D</title>
   <style>
     :root { color-scheme: light; --navy:#173247; --teal:#0c8b8c; --muted:#647687; }
     * { box-sizing: border-box; }
     body { margin:0; padding:32px 18px; background:#f2f6f8; color:#243444; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
-    main { max-width:620px; margin:7vh auto; padding:30px; background:white; border:1px solid #d7e1e8; border-radius:18px; box-shadow:0 12px 38px #17324712; }
+    main { max-width:680px; margin:7vh auto; padding:30px; background:white; border:1px solid #d7e1e8; border-radius:18px; box-shadow:0 12px 38px #17324712; }
     .eyebrow { color:var(--teal); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
     h1 { margin:8px 0 10px; color:var(--navy); font-size:clamp(25px,5vw,34px); line-height:1.15; }
+    h2 { margin:0 0 5px; color:var(--navy); font-size:19px; }
     p { color:var(--muted); margin:0 0 18px; }
-    .meta { margin:18px 0; padding:14px 16px; background:#f5f8fa; border-radius:10px; font-size:14px; }
-    .actions { display:grid; gap:10px; margin-top:20px; }
-    a { display:block; text-align:center; padding:14px 18px; border-radius:10px; font-weight:700; text-decoration:none; }
+    .item { margin:18px 0; padding:18px; background:#f5f8fa; border:1px solid #d7e1e8; border-radius:12px; }
+    .item p { margin:0 0 12px; font-size:14px; }
+    a { display:inline-block; text-align:center; padding:12px 18px; border-radius:9px; font-weight:700; text-decoration:none; }
     .download { color:white; background:var(--teal); }
     .download:hover { background:#087476; }
-    .open { color:var(--navy); background:#eaf1f6; }
     .hint { margin:18px 0 0; font-size:13px; }
   </style>
 </head>
 <body>
   <main>
-    <div class="eyebrow">КОМПАС-3D · памятка</div>
-    <h1>Модель фланцевой втулки</h1>
-    <p>Пошаговая инструкция по фотографиям: замеры, профиль вращения, резьба и рельеф на торце.</p>
-    <div class="meta"><b>Формат:</b> PDF · 5 страниц · около 800 КБ<br><b>Важно:</b> точные размеры нужно снять с самой детали — фото без масштаба.</div>
-    <div class="actions">
+    <div class="eyebrow">КОМПАС-3D · памятки с фотографиями</div>
+    <h1>Инструкции по моделированию деталей</h1>
+    <p>Выберите нужную деталь. Размеры в инструкциях обозначены переменными: их нужно измерить на оригинале.</p>
+
+    <section class="item">
+      <h2>Фланцевая втулка с наружной резьбой</h2>
+      <p>Корпус вращением, резьба, сквозное отверстие и повторяющийся рельеф на торце · 5 страниц.</p>
       <a class="download" href="instrukciya_kompas3d.pdf" download>Скачать PDF</a>
-      <a class="open" href="instrukciya_kompas3d.pdf" target="_blank" rel="noopener">Открыть PDF в браузере</a>
-    </div>
+    </section>
+
+    <section class="item">
+      <h2>Патрубок с двухболтовым фланцем и боковым приливом</h2>
+      <p>Основной корпус вращением, фланец и боковой прилив выдавливанием, затем отверстия и расточки · 5 страниц.</p>
+      <a class="download" href="instrukciya_detal_s_flancem.pdf" download>Скачать PDF</a>
+    </section>
+
     <p class="hint">Если PDF открылся вместо загрузки, нажмите значок скачивания в просмотрщике или выберите «Сохранить как…» в меню браузера.</p>
   </main>
 </body>
