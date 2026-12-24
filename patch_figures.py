@@ -197,26 +197,28 @@ def op_pos(im, gray, roi, old, new, add=False, label=""):
     print(f"   ✓ {label or old}→{new} @ {tb} V={v:.2f}")
     return 1
 
-def op_box(im, box, new, add=False, label=""):
-    """White-out нативного бокса + отрисовка new."""
+def op_box(im, box, new, add=False, label="", size=None, cx=None):
+    """White-out нативного бокса + отрисовка new.
+    size — явный кегль (иначе fit_size); cx — центр по x (иначе левый край бокса).
+    new="" → только white-out (удаление подписи)."""
     d = ImageDraw.Draw(im)
     d.rectangle((box[0]-PAD, box[1]-PAD, box[2]+PAD, box[3]+PAD), fill=(255, 255, 255))
     bw, bh = box[2]-box[0], box[3]-box[1]
     if add:
-        size = max(9, int(bh/0.70))
-        f = ImageFont.truetype(FONT_R, size)
+        s = max(9, int(bh/0.70))
+        f = ImageFont.truetype(FONT_R, s)
         bb = d.textbbox((0, 0), new, font=f)
         d.text((box[0]-bb[0], box[1]-bb[1]), new, font=f, fill=(0, 0, 0))
     else:
-        size = fit_size(new, bw, bh)
-        f = ImageFont.truetype(FONT_R, size)
+        s = size if size else fit_size(new, bw, bh)
+        f = ImageFont.truetype(FONT_R, s)
         bb = d.textbbox((0, 0), new, font=f)
-        th = bb[3]-bb[1]
+        th = bb[3] - bb[1]
         ty = box[1] + (bh-th)//2 - bb[1]
-        d.text((box[0], ty), new, font=f, fill=(0, 0, 0))
+        tx = box[0] if cx is None else int(round(cx - (bb[0]+bb[2])/2))
+        d.text((tx, ty), new, font=f, fill=(0, 0, 0))
     print(f"   ✓ {label} box={box} → {new}")
     return 1
-
 def op_line(im, gray, roi, new):
     rx0, ry0, rx1, ry1 = frac_roi(roi, gray.shape[1], gray.shape[0])
     sub = gray[ry0:ry1, rx0:rx1] < THR
@@ -395,24 +397,25 @@ def redraw_epure_x2842(im, gray):
 # ---------- конфиги (ROI-доли по просмотренным картинкам) ----------
 
 def patch_x2564(im, gray):
-    n = op_line(im, gray, (0.25, 0.90, 0.75, 0.97),
-                "δ = 8 мм; подшипники 306 и 308")
-    # (roi, old, new)
-    jobs = [
-        ((0.16, 0.00, 0.27, 0.05), "408", "306"),
-        ((0.74, 0.00, 0.85, 0.05), "408", "306"),
-        ((0.81, 0.03, 0.91, 0.08), "58", "68"),
-        ((0.16, 0.27, 0.25, 0.35), "59", "65"),
-        ((0.05, 0.36, 0.15, 0.45), "87", "99"),
-        ((0.81, 0.33, 0.91, 0.41), "124", "138"),
-        ((0.80, 0.63, 0.89, 0.71), "54", "60"),
-        ((0.16, 0.78, 0.27, 0.86), "309", "308"),
-        ((0.74, 0.78, 0.85, 0.86), "309", "308"),
-    ]
-    for roi, old, new in jobs:
-        n += op_pos(im, gray, roi, old, new, label="408/309")
+    """x2564 → v15 Рис3 «Редуктор в разрезе по осям валов» (calc2 p19):
+    строка δ → «δ = 8 мм; подшипники 306 и 308» (ПЕРВОЙ), 408→306 ×2,
+    309→308 ×2, 58→68, 59→65, 87→99, 124→138, 54→60. Нативные px-боксы."""
+    n = 0
+    n += op_box(im, (523, 1355, 1260, 1373), "δ = 8 мм; подшипники 306 и 308",
+                label="δ-строка")
+    for box, val, lb in [
+        ((357, 18, 405, 38), "306", "408→306 TL"),
+        ((1380, 18, 1428, 38), "306", "408→306 TR"),
+        ((1494, 69, 1524, 88), "68", "58→68"),
+        ((341, 449, 371, 468), "65", "59→65"),
+        ((156, 594, 190, 615), "99", "87→99"),
+        ((1495, 543, 1540, 562), "138", "124→138"),
+        ((1482, 979, 1512, 998), "60", "54→60"),
+        ((358, 1205, 403, 1224), "308", "309→308 BL"),
+        ((1382, 1205, 1427, 1224), "308", "309→308 BR"),
+    ]:
+        n += op_box(im, box, val, label=lb)
     return n
-
 def patch_x2842(im, gray):
     n = 0
     for box, new in [
@@ -456,26 +459,42 @@ def patch_x2861(im, gray):
     return n
 
 def patch_x2968(im, gray):
+    """x2968 (эпюра) → v15 Рис8 «Суммарный изгибающий момент» (calc2 p23):
+    315,1→92,2 (пик C), 164,5→87,2 (точка A), l2/2 100→70 ×2.
+    l1 = 80, «0», D/A/C/Б, ось — без изменений (v15 = 80)."""
     n = 0
-    for box, new in [
-        ((912, 738, 966, 762),  "30"),   # l2/2 = 100 → 30
-        ((1363, 738, 1417, 762), "65"),  # l2/2 = 100 → 65
-    ]:
-        n += op_box(im, box, new, label=new)
+    n += op_box(im, (973, 38, 1066, 65), "92,2", size=37, cx=1019,
+                label="315,1→92,2")
+    n += op_box(im, (523, 172, 615, 202), "87,2", size=37, cx=569,
+                label="164,5→87,2")
+    n += op_box(im, (522, 738, 557, 762), "80", size=33, cx=539,
+                label="70→80 (l1)")
+    n += op_box(im, (912, 738, 966, 762), "70", size=33, cx=939,
+                label="100→70 #1")
+    n += op_box(im, (1363, 738, 1417, 762), "70", size=33, cx=1390,
+                label="100→70 #2")
     return n
-
 def patch_x2925(im, gray):
+    """x2925 (вал) → v15 Рис7 «Конструкция быстроходного вала» (calc2 p22):
+    d₁ 35→25; «d₂ = d₃ = 40»→«d₂ = 30»; «d₄ = 45»→«dₐ₁ = 68»;
+    «d₅ = 47»→«d₃ = 30»; отрезки 70→80, 47→30, 60→65, 27→30, 20→25;
+    «10» ×2 — в v15 отсутствуют (white-out). Нативные px-боксы."""
     n = 0
-    for roi, old, new in [
-        ((0.20, 0.88, 0.32, 1.00), "70", "80"),
-        ((0.43, 0.88, 0.56, 1.00), "100", "70"),
-        ((0.71, 0.88, 0.84, 1.00), "100", "70"),
-        ((0.19, 0.24, 0.32, 0.39), "164,5", "87,2"),
-        ((0.47, 0.05, 0.60, 0.20), "315,1", "92,2"),
+    n += op_box(im, (399, 11, 437, 37), "25", label="35→25")
+    n += op_box(im, (671, 11, 885, 42), "d₂ = 30", size=40, label="G2→d2=30")
+    n += op_box(im, (1084, 11, 1210, 42), "dₐ₁ = 68", size=40, label="G3→da1=68")
+    n += op_box(im, (1325, 11, 1452, 42), "d₃ = 30", size=40, label="G4→d3=30")
+    for box, val in [
+        ((355, 561, 395, 588), "80"),
+        ((758, 562, 798, 588), "30"),
+        ((1128, 561, 1168, 588), "65"),
+        ((1497, 561, 1537, 588), "30"),
+        ((1659, 561, 1700, 588), "25"),
     ]:
-        n += op_pos(im, gray, roi, old, new)
+        n += op_box(im, box, val, label=val)
+    for box in [(1374, 475, 1406, 498), (1767, 545, 1800, 568)]:
+        n += op_box(im, box, "", label="удалить «10»")
     return n
-
 def patch_x3289(im, gray):
     n = 0
     for box, new in [
