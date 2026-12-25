@@ -69,7 +69,7 @@ def text(msp, s, pos, h=3.5, layer="TEXT", align="LEFT", rotation=0):
         t.dxf.rotation = rotation
     return t
 
-def dim_h(msp, x1, x2, y, label, ext_y1, ext_y2, offset_text=2.0):
+def dim_h(msp, x1, x2, y, label, ext_y1, ext_y2, offset_text=2.0, text_x=None):
     """horizontal dimension line at y, between x1..x2, extension lines from ext points"""
     # extension lines (thin)
     line(msp, (x1, ext_y1), (x1, y), "DIM", 0.25)
@@ -82,7 +82,7 @@ def dim_h(msp, x1, x2, y, label, ext_y1, ext_y2, offset_text=2.0):
     line(msp, (x1, y), (x1+ah, y-0.8), "DIM", 0.25)
     line(msp, (x2, y), (x2-ah, y+0.8), "DIM", 0.25)
     line(msp, (x2, y), (x2-ah, y-0.8), "DIM", 0.25)
-    text(msp, label, ((x1+x2)/2, y+offset_text), h=3.0, layer="DIM", align="CENTER")
+    text(msp, label, ((text_x if text_x is not None else (x1+x2)/2), y+offset_text), h=3.0, layer="DIM", align="CENTER")
 
 def dim_v(msp, y1, y2, x, label, ext_x1, ext_x2):
     line(msp, (ext_x1, y1), (x, y1), "DIM", 0.25)
@@ -155,26 +155,26 @@ def frame_and_title(msp, W, H, title, designation, scale="1:2", sheet="1", sheet
     line(msp, (tx1+120, ty1+30), (tx2, ty1+30), "FRAME", 0.25)
     line(msp, (tx1+120, ty1+20), (tx2, ty1+20), "FRAME", 0.25)
     # texts in title block
-    text(msp, "Изм.", (tx1+5, ty1+32), h=2.5, align="CENTER")
-    text(msp, "Лист", (tx1+17.5, ty1+32), h=2.5, align="CENTER")
-    text(msp, "№ докум.", (tx1+32.5, ty1+32), h=2.5, align="CENTER")
-    text(msp, "Подп.", (tx1+45, ty1+32), h=2.5, align="CENTER")
-    text(msp, "Разраб.", (tx1+5, ty1+12), h=2.5, align="CENTER")
-    text(msp, "Пров.", (tx1+17.5, ty1+12), h=2.5, align="CENTER")
-    text(msp, "Т.контр.", (tx1+32.5, ty1+12), h=2.5, align="CENTER")
-    text(msp, "Н.контр.", (tx1+45, ty1+12), h=2.5, align="CENTER")
+    text(msp, "Изм.", (tx1+5, ty1+32), h=2.0, align="CENTER")
+    text(msp, "Лист", (tx1+17.5, ty1+32), h=2.0, align="CENTER")
+    text(msp, "№ докум.", (tx1+32.5, ty1+32), h=2.0, align="CENTER")
+    text(msp, "Подп.", (tx1+45, ty1+32), h=2.0, align="CENTER")
+    text(msp, "Разраб.", (tx1+5, ty1+12), h=2.0, align="CENTER")
+    text(msp, "Пров.", (tx1+17.5, ty1+12), h=2.0, align="CENTER")
+    text(msp, "Т.контр.", (tx1+32.5, ty1+12), h=2.0, align="CENTER")
+    text(msp, "Н.контр.", (tx1+45, ty1+12), h=2.0, align="CENTER")
     # main fields
-    text(msp, title, (tx1+85, ty1+25), h=3.2, align="CENTER")
-    text(msp, designation, (tx1+85, ty1+10), h=4.0, align="CENTER")
+    text(msp, title, (tx1+85, ty1+25), h=2.8, align="CENTER")
+    text(msp, designation, (tx1+85, ty1+10), h=3.5, align="CENTER")
     # right side: Лит., Масса, Масштаб, Лист, Листов
-    text(msp, "Лит.", (tx1+125, ty1+35), h=2.5, align="CENTER")
-    text(msp, "Масса", (tx1+137.5, ty1+35), h=2.5, align="CENTER")
-    text(msp, "Масштаб", (tx1+152.5, ty1+35), h=2.5, align="CENTER")
-    text(msp, scale, (tx1+152.5, ty1+25), h=4.0, align="CENTER")
-    text(msp, "Лист", (tx1+165, ty1+35), h=2.5, align="CENTER")
-    text(msp, sheet, (tx1+165, ty1+25), h=4.0, align="CENTER")
-    text(msp, "Листов", (tx1+177.5, ty1+35), h=2.5, align="CENTER")
-    text(msp, sheets, (tx1+177.5, ty1+25), h=4.0, align="CENTER")
+    text(msp, "Лит.", (tx1+125, ty1+35), h=2.0, align="CENTER")
+    text(msp, "Масса", (tx1+137.5, ty1+35), h=2.0, align="CENTER")
+    text(msp, "Масштаб", (tx1+152.5, ty1+35), h=2.0, align="CENTER")
+    text(msp, scale, (tx1+152.5, ty1+25), h=3.5, align="CENTER")
+    text(msp, "Лист", (tx1+165, ty1+35), h=2.0, align="CENTER")
+    text(msp, sheet, (tx1+165, ty1+25), h=3.5, align="CENTER")
+    text(msp, "Листов", (tx1+177.5, ty1+35), h=2.0, align="CENTER")
+    text(msp, sheets, (tx1+177.5, ty1+25), h=3.5, align="CENTER")
     if material:
         text(msp, material, (tx1+125, ty1+12), h=3.0, align="CENTER")
     return tx1, ty1
@@ -368,9 +368,9 @@ def make_assembly():
     # aw=99 vertical left of main view
     dim_v(msp, MY(0), MY(99), MX(-25), "a_w=99", MX(0), MX(0))
     # overall length (fast pulley end to slow sprocket end) - top dimension
-    dim_h(msp, MX(0), MX(335), MY(175), "335", MX(0), MX(335))
+    dim_h(msp, MX(0), MX(335), MY(186), "335", MX(0), MX(335))
     # bearing span fast 140
-    dim_h(msp, MX(95), MX(235), MY(135), "140", MX(95), MX(235))
+    dim_h(msp, MX(95), MX(235), MY(150), "140", MX(95), MX(235), text_x=MX(110))
     # bearing span slow 160
     dim_h(msp, MX(85), MX(245), MY(-25), "160", MX(85), MX(245))
     # gear width b1=65
@@ -378,11 +378,10 @@ def make_assembly():
     # wheel width b2=60 (below wheel)
     dim_h(msp, MX(135), MX(195), MY(-55), "b2=60", MX(135), MX(195))
     # shaft diameters as leader texts (simple text with leader lines)
-    text(msp, "Ø25", (MX(40), MY(115)), h=3.0, layer="DIM", align="CENTER")
-    line(msp, (MX(40), MY(112)), (MX(40), MY(99+12.5)), "DIM", 0.25)
-    text(msp, "Ø30", (MX(95), MY(125)), h=3.0, layer="DIM", align="CENTER")
-    text(msp, "Ø36", (MX(300), MY(25)), h=3.0, layer="DIM", align="CENTER")
-    line(msp, (MX(300), MY(22)), (MX(300), MY(18)), "DIM", 0.25)
+    text(msp, "Ø25", (MX(50), MY(116)), h=3.0, layer="DIM", align="CENTER")
+    line(msp, (MX(50), MY(113)), (MX(50), MY(99+12.5)), "DIM", 0.25)
+    text(msp, "Ø36", (MX(325), MY(42)), h=3.0, layer="DIM", align="CENTER")
+    line(msp, (MX(325), MY(39)), (MX(325), MY(18)), "DIM", 0.25)
     text(msp, "Ø40", (MX(85), MY(-30)), h=3.0, layer="DIM", align="CENTER")
     text(msp, "Ø45", (MX(165), MY(-35)), h=3.0, layer="DIM", align="CENTER")
     # side view diameters
@@ -393,7 +392,7 @@ def make_assembly():
     text(msp, "d1=64", (SX(-50), SY(99+20)), h=3.0, layer="DIM", align="CENTER")
     text(msp, "d2=134", (SX(-55), SY(-45)), h=3.0, layer="DIM", align="CENTER")
     # housing thickness delta=8
-    text(msp, "δ=8", (hx1-12, MY(70)), h=3.0, layer="DIM", align="CENTER")
+    text(msp, "δ=8", (hx1-16, MY(82)), h=3.0, layer="DIM", align="CENTER")
     # top view overall width
     dim_v(msp, TY(-95), TY(95), MX(-20), "190", MX(45), MX(45))
     # side view height overall
@@ -403,26 +402,26 @@ def make_assembly():
     # (num, part point, balloon point)
     balloons = [
         (1, (hx1+2, MY(20)), (hx1-20, MY(20))),          # корпус
-        (2, (MX(180), hy2-2), (MX(180), hy2+10)),         # крышка корпуса
-        (3, (MX(165), MY(99+20)), (MX(165), MY(99+42))),  # вал-шестерня
+        (2, (MX(180), hy2-2), (MX(140), MY(176))),         # крышка корпуса
+        (3, (MX(150), MY(99+28)), (MX(146), MY(154))),  # вал-шестерня
         (4, (MX(165), MY(-40)), (MX(165), MY(-75))),      # колесо
         (5, (MX(300), MY(0)), (MX(315), MY(-50))),        # вал тихоходный
-        (6, (MX(65), MY(99+25)), (MX(38), MY(99+48))),    # крышка глухая
+        (6, (MX(65), MY(99+25)), (MX(10), MY(120))),    # крышка глухая
         (7, (MX(265), MY(0+30)), (MX(290), MY(0+48))),    # крышка сквозная
-        (8, (MX(95), MY(99+30)), (MX(95), MY(99+58))),    # подшипник 306
+        (8, (MX(95), MY(99+30)), (MX(86), MY(99+58))),    # подшипник 306
         (9, (MX(85), MY(40)), (MX(55), MY(60))),          # подшипник 308
-        (10, (MX(71), MY(99+20)), (MX(30), MY(99+30))),   # манжета 30
-        (11, (MX(261), MY(25)), (MX(290), MY(25))),       # манжета 40
-        (12, (MX(40), MY(99+12)), (MX(25), MY(99+15))),   # шпонка 8
+        (10, (MX(71), MY(99+20)), (MX(-6), MY(99+38))),   # манжета 30
+        (11, (MX(261), MY(25)), (MX(285), MY(8))),       # манжета 40
+        (12, (MX(40), MY(99+12)), (MX(-6), MY(99+2))),   # шпонка 8
         (13, (MX(165), MY(22)), (MX(195), MY(-25))),      # шпонка 14
-        (14, (MX(300), MY(18)), (MX(325), MY(40))),       # шпонка 10
+        (14, (MX(300), MY(18)), (MX(340), MY(48))),       # шпонка 10
         (15, (MX(60), fy1+5), (MX(60), fy1-14)),          # болт М16
-        (16, (MX(65), MY(99+22)), (MX(30), MY(99+58))),   # болт М12
+        (16, (MX(65), MY(99+22)), (MX(6), MY(99+62))),   # болт М12
         (17, (MX(120), MY(49)), (MX(120), MY(30))),       # болт М10
         (18, (MX(200), MY(49)), (MX(205), MY(30))),       # штифт
         (19, (MX(155), fy1), (MX(155), fy1-14)),          # пробка сливная
         (20, (hx2+2, MY(-5)), (hx2+18, MY(-5))),          # маслоуказатель
-        (21, (MX(185), hy2+2), (MX(215), hy2+10)),        # крышка люка
+        (21, (MX(185), hy2+2), (MX(230), MY(170))),        # крышка люка
     ]
     for num, pp, bp in balloons:
         balloon(msp, num, pp, bp)
