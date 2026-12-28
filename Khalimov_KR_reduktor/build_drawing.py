@@ -1211,37 +1211,29 @@ SPEC_ROWS = [
 ]
 
 
-def draw_spec(cv):
-    # рамка А4: слева 20, остальные 5
-    cv.rect(20, 5, 205, 292, w=0.7)
-    # основная надпись внизу
-    draw_title_block(cv, 20, 237, "ТМСМ01.05.00.00", "Редуктор",
-                     "Спецификация", "УдГАУ 32155", "")
-    # таблица: Формат7 | Зона5 | Поз7 | Обозначение42 | Наименование78 | Кол9 | Примеч37
-    cols = [20, 26, 30, 39, 81, 161, 170, 205]
-    y = 14
-    cv.line(20, y, 205, y, w=0.7)
+def draw_spec_table(cv, x0, y0):
+    """Таблица спецификации (ГОСТ 2.106, форма 1) шириной 185 мм.
+    (x0, y0) — левый верхний угол. Возвращает нижнюю границу таблицы."""
+    cols = [x0 + o for o in (0, 6, 10, 19, 61, 141, 150, 185)]
+    rh = 6.0
+    y = y0
+    cv.line(cols[0], y, cols[-1], y, w=0.7)
     heads = ["", "", "Поз", "Обозначение", "Наименование",
              "Кол.", "Примечание"]
     for i, htxt in enumerate(heads):
-        cv.line(cols[i], y, cols[i], y + 7, w=0.35)
         if htxt:
             cv.text(htxt, (cols[i] + cols[i + 1]) / 2, y + 5, size=4.2,
                     align="center")
-    cv.line(cols[-1], y, cols[-1], y + 7, w=0.35)
     y += 7
-    rh = 6.0
     for item in SPEC_ROWS:
         if item[0] == "section":
-            cv.line(20, y + rh, 205, y + rh, w=0.5)
-            cv.text(item[1], (20 + 205) / 2, y + rh - 1.6, size=5,
+            cv.line(cols[0], y + rh, cols[-1], y + rh, w=0.5)
+            cv.text(item[1], (cols[0] + cols[-1]) / 2, y + rh - 1.6, size=5,
                     align="center")
             y += rh
             continue
         _, pos, desig, name, qty, note = item
-        cv.line(20, y + rh, 205, y + rh, w=0.35)
-        for cx in cols[1:-1]:
-            cv.line(cx, y, cx, y + rh, w=0.25)
+        cv.line(cols[0], y + rh, cols[-1], y + rh, w=0.35)
         base = y + rh - 1.7
         if pos != "":
             cv.text(str(pos), (cols[2] + cols[3]) / 2, base, size=4.6,
@@ -1255,7 +1247,18 @@ def draw_spec(cv):
         if note:
             cv.text(note, cols[6] + 1.5, base, size=4.3)
         y += rh
-    cv.line(20, y, 20, 14, w=0.7)
+    for cx in cols:
+        cv.line(cx, y0, cx, y, w=0.5 if cx in (cols[0], cols[-1]) else 0.25)
+    return y
+
+
+def draw_spec(cv):
+    # рамка А4: слева 20, остальные 5
+    cv.rect(20, 5, 205, 292, w=0.7)
+    # основная надпись внизу
+    draw_title_block(cv, 20, 237, "ТМСМ01.05.00.00", "Редуктор",
+                     "Спецификация", "УдГАУ 32155", "")
+    draw_spec_table(cv, 20, 14)
 
 
 # ----------------------------------------------------------------------------
@@ -1269,6 +1272,9 @@ def build_assembly():
     draw_side(cv)
     draw_section(cv)
     draw_tech(cv, 468, 350)
+    # спецификация, совмещённая с чертежом (ГОСТ 2.106) — над основной надписью
+    spec_h = 7.0 + 6.0 * len(SPEC_ROWS)
+    draw_spec_table(cv, 836 - 185, 530 - spec_h)
     draw_title_block(cv, 836 - 185, 589 - 55, DESIGNATION, "Редуктор",
                      "Сборочный чертеж", "УдГАУ 32155", "1:1")
     # подписи под рамкой (как в примере)
