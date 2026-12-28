@@ -496,13 +496,20 @@ def draw_main(cv):
     cv.poly(body, w=0.7, close=True, fill="white")
 
     # --- фланец разъёма корпуса с крышкой (y = ±11) ---
-    cv.rect(MX(-118), MY(11), MX(182), MY(-11), w=0.5, fill="white")
+    cv.poly(list(rounded_rect_poly(MX(-118), MY(11), MX(182), MY(-11),
+                                   11).exterior.coords),
+            w=0.5, close=True, fill="white")
     # болты М10 фланца (передний ряд, x=-103 и 167): головка сверху, гайка снизу
     for bx in (-103, 167):
         cv.rect(MX(bx - 8), MY(20), MX(bx + 8), MY(11), w=0.35, fill="white")
         cv.rect(MX(bx - 10), MY(13.5), MX(bx + 10), MY(11), w=0.3)
         cv.rect(MX(bx - 8), MY(-20), MX(bx + 8), MY(-11), w=0.35, fill="white")
         cv.rect(MX(bx - 10), MY(-13.5), MX(bx + 10), MY(-11), w=0.3)
+        # фаски на углах головок и гаек
+        cv.line(MX(bx - 8), MY(17.5), MX(bx - 5.5), MY(20), w=0.3)
+        cv.line(MX(bx + 8), MY(17.5), MX(bx + 5.5), MY(20), w=0.3)
+        cv.line(MX(bx - 8), MY(-17.5), MX(bx - 5.5), MY(-20), w=0.3)
+        cv.line(MX(bx + 8), MY(-17.5), MX(bx + 5.5), MY(-20), w=0.3)
     # установочный штифт ⌀8 слева (передний ряд)
     cv.rect(MX(-88), MY(11), MX(-80), MY(-11), w=0.35, fill="white")
     cv.line(MX(-84), MY(16), MX(-84), MY(-16), w=0.25, dash=DASH_CENTER)
@@ -514,12 +521,17 @@ def draw_main(cv):
     cv.poly(pad_pts, w=0.5, close=True, fill="white")
 
     # --- рёбра жёсткости на передней стенке ---
-    cv.poly([(MX(-5), MY(48)), (MX(5), MY(48)), (MX(3.5), MY(84)),
-             (MX(-3.5), MY(84))], w=0.4, close=True, fill="white")
-    cv.poly([(MX(-5), MY(-58)), (MX(5), MY(-58)), (MX(3.5), MY(-89)),
-             (MX(-3.5), MY(-89))], w=0.4, close=True, fill="white")
-    cv.poly([(MX(94), MY(-48)), (MX(104), MY(-48)), (MX(102.5), MY(-89)),
-             (MX(95.5), MY(-89))], w=0.4, close=True, fill="white")
+    cv.poly([(MX(-8), MY(44)), (MX(8), MY(44)), (MX(5), MY(86)),
+             (MX(-5), MY(86))], w=0.4, close=True, fill="white")
+    cv.poly([(MX(-8), MY(-50)), (MX(8), MY(-50)), (MX(5), MY(-89)),
+             (MX(-5), MY(-89))], w=0.4, close=True, fill="white")
+    cv.poly([(MX(91), MY(-42)), (MX(107), MY(-42)), (MX(104), MY(-89)),
+             (MX(94), MY(-89))], w=0.4, close=True, fill="white")
+    # галтели у оснований нижних рёбер
+    cv.line(MX(-5), MY(-89), MX(-10), MY(-81), w=0.3)
+    cv.line(MX(5), MY(-89), MX(10), MY(-81), w=0.3)
+    cv.line(MX(94), MY(-89), MX(89), MY(-81), w=0.3)
+    cv.line(MX(104), MY(-89), MX(109), MY(-81), w=0.3)
 
     # --- крышки подшипников ---
     # быстроходная (глухая, передняя) — рисуем первой (позади тихоходной)
@@ -568,6 +580,8 @@ def draw_main(cv):
 
     plate = [on_lu(-28, 0), on_lu(28, 0), on_lu(28, 4), on_lu(-28, 4)]
     cv.poly(plate, w=0.5, close=True, fill="white")
+    cv.poly([on_lu(-24, 1.2), on_lu(24, 1.2), on_lu(24, 2.8),
+             on_lu(-24, 2.8)], w=0.25, close=True)
     for u in (-22, 22):
         bx, by = on_lu(u, 2)
         cv.circle(bx, by, 4.2, w=0.3)
@@ -597,16 +611,28 @@ def draw_main(cv):
     # внутренняя полость внизу слева
     cv.line(MX(-82), MY(-24), MX(-82), MY(-81), w=0.35)
     cv.line(MX(-82), MY(-81), MX(-44), MY(-81), w=0.35)
-    # уровень масла: колесо погружено на 10 мм (от вершины da2=-69 до -59)
-    cv.line(MX(-82), MY(-59), MX(-60), MY(-59), w=0.3, dash="7 2")
-    for yy, ln in ((-64, 17), (-69, 13), (-74, 18), (-79, 12)):
-        cv.line(MX(-80), MY(yy), MX(-80 + ln), MY(yy), w=0.22)
+    # уровень масла: колесо погружено на 10 мм (от вершины da2=-69 до -59);
+    # поверхность волнистая, ниже — редкая штриховка масляной ванны
+    oil_pts = [(MX(-82 + i * 2.2), MY(-59 + 0.7 * math.sin(i * 1.7)))
+               for i in range(11)]
+    cv.poly(oil_pts, w=0.35, close=False)
+    for (ox1, oy1, ox2, oy2) in [(-80, -63, -72, -70), (-74, -62, -66, -69),
+                                 (-68, -64, -61, -71), (-78, -72, -70, -79),
+                                 (-70, -73, -63, -79)]:
+        cv.line(MX(ox1), MY(oy1), MX(ox2), MY(oy2), w=0.22)
     # щуп маслоуказателя (вход в левую стенку на y=-48)
     cv.line(MX(-101), MY(-46), MX(-62), MY(-76), w=0.8)
+    for tt in (0.58, 0.78):  # риски уровня на стержне
+        px_, py_ = -101 + 39 * tt, -46 - 30 * tt
+        cv.line(MX(px_ - 1.8), MY(py_ - 2.4), MX(px_ + 1.8), MY(py_ + 2.4),
+                w=0.35)
     cap_x, cap_y = MX(-104), MY(-48)
     cv.poly([(cap_x - 6, cap_y - 5), (cap_x + 5, cap_y - 7),
              (cap_x + 7, cap_y + 3), (cap_x - 4, cap_y + 5)],
             w=0.5, close=True, fill="white")
+    for (kx1, ky1, kx2, ky2) in [(-4, -4, -2, 4), (-1, -5.5, 1, 3.5),
+                                (2, -6, 4, 2.5)]:
+        cv.line(cap_x + kx1, cap_y + ky1, cap_x + kx2, cap_y + ky2, w=0.25)
     dip_xy = (MX(-104), MY(-48))
 
     # --- сливная пробка на передней стенке внизу справа ---
@@ -765,7 +791,10 @@ def draw_side(cv):
     cv.poly(hex_pts(SX(0), SY(-42), 10, rot_deg=30), w=0.45, close=True,
             fill="white")
     cv.circle(SX(0), SY(-42), 6.5, w=0.4, fill="white")
-    cv.circle(SX(0), SY(-42), 2.4, w=0.3)
+    # уровень масла в смотровом стекле
+    cv.line(SX(-6.2), SY(-40), SX(6.2), SY(-40), w=0.3)
+    cv.line(SX(-4), SY(-41.5), SX(-2), SY(-42.8), w=0.25)
+    cv.line(SX(1), SY(-41.8), SX(3.2), SY(-43), w=0.25)
 
     # --- размеры вида слева ---
     # общая высота 200 (справа)
@@ -834,8 +863,8 @@ def draw_section(cv):
     CY = lambda z: 417 + z
 
     # --- корпус и крышка: рама в разрезе ---
-    outer = rounded_rect_poly(CX(-118), CY(-110), CX(182), CY(110), 20)
-    cavity = rounded_rect_poly(CX(-82), CY(-68.5), CX(143), CY(68.5), 14)
+    outer = rounded_rect_poly(CX(-118), CY(-110), CX(182), CY(110), 10)
+    cavity = rounded_rect_poly(CX(-82), CY(-68.5), CX(143), CY(68.5), 8)
     # гнёзда подшипников
     bore_s_p = rect_poly(CX(-45), CY(68.5), CX(45), CY(96.5))
     bore_s_m = rect_poly(CX(-45), CY(-96.5), CX(45), CY(-68.5))
@@ -894,6 +923,16 @@ def draw_section(cv):
     for cgeo in (cov_s_p, cov_s_m, cov_f_m, cov_f_p):
         draw_shapely_outline(cgeo, w=0.45)
         cv.hatch(cgeo, spacing=4.2, angle=-45, w=0.22)
+    # фаски у входов гнёзд подшипников
+    for (bx_, bz_) in [(45, 68.5), (-45, 68.5), (45, -68.5), (-45, -68.5)]:
+        sgnz = 1 if bz_ > 0 else -1
+        cv.line(CX(bx_), CY(bz_ + sgnz * 3),
+                CX(bx_ + (3 if bx_ > 0 else -3)), CY(bz_), w=0.35)
+    for (bx_, bz_) in [(99 + 36, 60.5), (99 - 36, 60.5),
+                       (99 + 36, -60.5), (99 - 36, -60.5)]:
+        sgnz = 1 if bz_ > 0 else -1
+        off = 3 if bx_ > 99 else -3
+        cv.line(CX(bx_), CY(bz_ + sgnz * 3), CX(bx_ + off), CY(bz_), w=0.35)
     # отверстия болтов/штифтов в раме
     for hx, hz, hr in [(-103, 95, 5), (-103, -95, 5), (167, 95, 5),
                        (167, -95, 5), (-84, 95, 4), (-84, -95, 4),
