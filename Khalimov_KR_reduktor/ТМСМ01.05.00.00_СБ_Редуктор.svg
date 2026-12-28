@@ -671,187 +671,171 @@ text{font-family:'GOSTB',sans-serif;fill:#000;}
 <line x1="651.00" y1="313.00" x2="836.00" y2="313.00" stroke="#000" stroke-width="0.7"/>
 <text x="662.49" y="318.00" font-size="4.2">Поз</text>
 <text x="680.00" y="318.00" font-size="4.2">Обозначение</text>
-<text x="739.67" y="318.00" font-size="4.2">Наименование</text>
-<text x="793.00" y="318.00" font-size="4.2">Кол.</text>
-<text x="808.27" y="318.00" font-size="4.2">Примечание</text>
+<text x="757.17" y="318.00" font-size="4.2">Наименование</text>
+<text x="828.00" y="318.00" font-size="4.2">Кол.</text>
 <line x1="651.00" y1="326.00" x2="836.00" y2="326.00" stroke="#000" stroke-width="0.5"/>
 <text x="735.66" y="324.40" font-size="5">Детали</text>
 <line x1="651.00" y1="332.00" x2="836.00" y2="332.00" stroke="#000" stroke-width="0.35"/>
 <text x="664.43" y="330.30" font-size="4.6">3</text>
 <text x="671.50" y="330.30" font-size="4.3">ТМСМ01.05.03.00</text>
 <text x="713.50" y="330.30" font-size="4.5">Вал тихоходный</text>
-<text x="795.73" y="330.30" font-size="4.6">1</text>
-<text x="802.50" y="330.30" font-size="4.3">Сталь 45</text>
+<text x="830.73" y="330.30" font-size="4.6">1</text>
 <line x1="651.00" y1="338.00" x2="836.00" y2="338.00" stroke="#000" stroke-width="0.35"/>
 <text x="664.27" y="336.30" font-size="4.6">4</text>
 <text x="671.50" y="336.30" font-size="4.3">ТМСМ01.05.04.00</text>
 <text x="713.50" y="336.30" font-size="4.5">Колесо зубчатое</text>
-<text x="795.73" y="336.30" font-size="4.6">1</text>
-<text x="802.50" y="336.30" font-size="4.3">Сталь 40ХН</text>
+<text x="830.73" y="336.30" font-size="4.6">1</text>
 <line x1="651.00" y1="344.00" x2="836.00" y2="344.00" stroke="#000" stroke-width="0.35"/>
 <text x="664.43" y="342.30" font-size="4.6">5</text>
 <text x="671.50" y="342.30" font-size="4.3">ТМСМ01.05.05.00</text>
 <text x="713.50" y="342.30" font-size="4.5">Вал-шестерня</text>
-<text x="795.73" y="342.30" font-size="4.6">1</text>
-<text x="802.50" y="342.30" font-size="4.3">Сталь 40ХН</text>
+<text x="830.73" y="342.30" font-size="4.6">1</text>
 <line x1="651.00" y1="350.00" x2="836.00" y2="350.00" stroke="#000" stroke-width="0.35"/>
 <text x="664.43" y="348.30" font-size="4.6">8</text>
 <text x="671.50" y="348.30" font-size="4.3">ТМСМ01.05.01.00</text>
 <text x="713.50" y="348.30" font-size="4.5">Корпус</text>
-<text x="795.73" y="348.30" font-size="4.6">1</text>
-<text x="802.50" y="348.30" font-size="4.3">СЧ15</text>
+<text x="830.73" y="348.30" font-size="4.6">1</text>
 <line x1="651.00" y1="356.00" x2="836.00" y2="356.00" stroke="#000" stroke-width="0.35"/>
 <text x="664.43" y="354.30" font-size="4.6">9</text>
 <text x="671.50" y="354.30" font-size="4.3">ТМСМ01.05.02.00</text>
 <text x="713.50" y="354.30" font-size="4.5">Крышка корпуса</text>
-<text x="795.73" y="354.30" font-size="4.6">1</text>
-<text x="802.50" y="354.30" font-size="4.3">СЧ15</text>
+<text x="830.73" y="354.30" font-size="4.6">1</text>
 <line x1="651.00" y1="362.00" x2="836.00" y2="362.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.97" y="360.30" font-size="4.6">11</text>
 <text x="671.50" y="360.30" font-size="4.3">ТМСМ01.05.06.00</text>
 <text x="713.50" y="360.30" font-size="4.5">Крышка подшипника 308 с манжетой</text>
-<text x="795.73" y="360.30" font-size="4.6">1</text>
-<text x="802.50" y="360.30" font-size="4.3">СЧ15</text>
+<text x="830.73" y="360.30" font-size="4.6">1</text>
 <line x1="651.00" y1="368.00" x2="836.00" y2="368.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.66" y="366.30" font-size="4.6">12</text>
 <text x="671.50" y="366.30" font-size="4.3">ТМСМ01.05.07.00</text>
 <text x="713.50" y="366.30" font-size="4.5">Крышка подшипника 308 глухая</text>
-<text x="795.73" y="366.30" font-size="4.6">1</text>
-<text x="802.50" y="366.30" font-size="4.3">СЧ15</text>
+<text x="830.73" y="366.30" font-size="4.6">1</text>
 <line x1="651.00" y1="374.00" x2="836.00" y2="374.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.66" y="372.30" font-size="4.6">13</text>
 <text x="671.50" y="372.30" font-size="4.3">ТМСМ01.05.08.00</text>
 <text x="713.50" y="372.30" font-size="4.5">Крышка подшипника 306 с манжетой</text>
-<text x="795.73" y="372.30" font-size="4.6">1</text>
-<text x="802.50" y="372.30" font-size="4.3">СЧ15</text>
+<text x="830.73" y="372.30" font-size="4.6">1</text>
 <line x1="651.00" y1="380.00" x2="836.00" y2="380.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.51" y="378.30" font-size="4.6">14</text>
 <text x="671.50" y="378.30" font-size="4.3">ТМСМ01.05.09.00</text>
 <text x="713.50" y="378.30" font-size="4.5">Крышка подшипника 306 глухая</text>
-<text x="795.73" y="378.30" font-size="4.6">1</text>
-<text x="802.50" y="378.30" font-size="4.3">СЧ15</text>
+<text x="830.73" y="378.30" font-size="4.6">1</text>
 <line x1="651.00" y1="386.00" x2="836.00" y2="386.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.35" y="384.30" font-size="4.6">30</text>
 <text x="671.50" y="384.30" font-size="4.3">ТМСМ01.05.10.00</text>
 <text x="713.50" y="384.30" font-size="4.5">Люк смотровой</text>
-<text x="795.73" y="384.30" font-size="4.6">1</text>
-<text x="802.50" y="384.30" font-size="4.3">СЧ15</text>
+<text x="830.73" y="384.30" font-size="4.6">1</text>
 <line x1="651.00" y1="392.00" x2="836.00" y2="392.00" stroke="#000" stroke-width="0.5"/>
 <text x="720.39" y="390.40" font-size="5">Стандартные изделия</text>
 <line x1="651.00" y1="398.00" x2="836.00" y2="398.00" stroke="#000" stroke-width="0.35"/>
 <text x="664.43" y="396.30" font-size="4.6">6</text>
 <text x="671.50" y="396.30" font-size="4.3">ГОСТ 8338-75</text>
 <text x="713.50" y="396.30" font-size="4.5">Подшипник 308</text>
-<text x="795.43" y="396.30" font-size="4.6">2</text>
+<text x="830.43" y="396.30" font-size="4.6">2</text>
 <line x1="651.00" y1="404.00" x2="836.00" y2="404.00" stroke="#000" stroke-width="0.35"/>
 <text x="664.43" y="402.30" font-size="4.6">7</text>
 <text x="671.50" y="402.30" font-size="4.3">ГОСТ 8338-75</text>
 <text x="713.50" y="402.30" font-size="4.5">Подшипник 306</text>
-<text x="795.43" y="402.30" font-size="4.6">2</text>
+<text x="830.43" y="402.30" font-size="4.6">2</text>
 <line x1="651.00" y1="410.00" x2="836.00" y2="410.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.66" y="408.30" font-size="4.6">15</text>
 <text x="671.50" y="408.30" font-size="4.3">ГОСТ 8752-79</text>
 <text x="713.50" y="408.30" font-size="4.5">Манжета 1-36x52x10</text>
-<text x="795.73" y="408.30" font-size="4.6">1</text>
+<text x="830.73" y="408.30" font-size="4.6">1</text>
 <line x1="651.00" y1="416.00" x2="836.00" y2="416.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.66" y="414.30" font-size="4.6">16</text>
 <text x="671.50" y="414.30" font-size="4.3">ГОСТ 8752-79</text>
 <text x="713.50" y="414.30" font-size="4.5">Манжета 1-28x47x10</text>
-<text x="795.73" y="414.30" font-size="4.6">1</text>
+<text x="830.73" y="414.30" font-size="4.6">1</text>
 <line x1="651.00" y1="422.00" x2="836.00" y2="422.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.66" y="420.30" font-size="4.6">17</text>
 <text x="671.50" y="420.30" font-size="4.3">ГОСТ 7798-70</text>
 <text x="713.50" y="420.30" font-size="4.5">Болт М12x30</text>
-<text x="794.20" y="420.30" font-size="4.6">24</text>
+<text x="829.20" y="420.30" font-size="4.6">24</text>
 <line x1="651.00" y1="428.00" x2="836.00" y2="428.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.66" y="426.30" font-size="4.6">18</text>
 <text x="671.50" y="426.30" font-size="4.3">ГОСТ 5915-70</text>
 <text x="713.50" y="426.30" font-size="4.5">Гайка М12</text>
-<text x="794.20" y="426.30" font-size="4.6">24</text>
+<text x="829.20" y="426.30" font-size="4.6">24</text>
 <line x1="651.00" y1="434.00" x2="836.00" y2="434.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.66" y="432.30" font-size="4.6">19</text>
 <text x="671.50" y="432.30" font-size="4.3">ГОСТ 11371-78</text>
 <text x="713.50" y="432.30" font-size="4.5">Шайба 12</text>
-<text x="794.20" y="432.30" font-size="4.6">24</text>
+<text x="829.20" y="432.30" font-size="4.6">24</text>
 <line x1="651.00" y1="440.00" x2="836.00" y2="440.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.35" y="438.30" font-size="4.6">20</text>
 <text x="671.50" y="438.30" font-size="4.3">ГОСТ 7798-70</text>
 <text x="713.50" y="438.30" font-size="4.5">Болт М10x40</text>
-<text x="795.27" y="438.30" font-size="4.6">4</text>
+<text x="830.27" y="438.30" font-size="4.6">4</text>
 <line x1="651.00" y1="446.00" x2="836.00" y2="446.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.66" y="444.30" font-size="4.6">21</text>
 <text x="671.50" y="444.30" font-size="4.3">ГОСТ 5915-70</text>
 <text x="713.50" y="444.30" font-size="4.5">Гайка М10</text>
-<text x="795.27" y="444.30" font-size="4.6">4</text>
+<text x="830.27" y="444.30" font-size="4.6">4</text>
 <line x1="651.00" y1="452.00" x2="836.00" y2="452.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.35" y="450.30" font-size="4.6">22</text>
 <text x="671.50" y="450.30" font-size="4.3">ГОСТ 11371-78</text>
 <text x="713.50" y="450.30" font-size="4.5">Шайба 10</text>
-<text x="795.27" y="450.30" font-size="4.6">4</text>
+<text x="830.27" y="450.30" font-size="4.6">4</text>
 <line x1="651.00" y1="458.00" x2="836.00" y2="458.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.35" y="456.30" font-size="4.6">23</text>
 <text x="671.50" y="456.30" font-size="4.3">ГОСТ 3128-70</text>
 <text x="713.50" y="456.30" font-size="4.5">Штифт 8x30</text>
-<text x="795.43" y="456.30" font-size="4.6">2</text>
+<text x="830.43" y="456.30" font-size="4.6">2</text>
 <line x1="651.00" y1="464.00" x2="836.00" y2="464.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.20" y="462.30" font-size="4.6">24</text>
 <text x="671.50" y="462.30" font-size="4.3">ГОСТ 7798-70</text>
 <text x="713.50" y="462.30" font-size="4.5">Болт фундаментный М16x140</text>
-<text x="795.27" y="462.30" font-size="4.6">4</text>
+<text x="830.27" y="462.30" font-size="4.6">4</text>
 <line x1="651.00" y1="470.00" x2="836.00" y2="470.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.35" y="468.30" font-size="4.6">25</text>
 <text x="671.50" y="468.30" font-size="4.3">ГОСТ 5915-70</text>
 <text x="713.50" y="468.30" font-size="4.5">Гайка М16</text>
-<text x="795.27" y="468.30" font-size="4.6">4</text>
+<text x="830.27" y="468.30" font-size="4.6">4</text>
 <line x1="651.00" y1="476.00" x2="836.00" y2="476.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.35" y="474.30" font-size="4.6">26</text>
 <text x="671.50" y="474.30" font-size="4.3">ГОСТ 11371-78</text>
 <text x="713.50" y="474.30" font-size="4.5">Шайба 16</text>
-<text x="795.27" y="474.30" font-size="4.6">4</text>
+<text x="830.27" y="474.30" font-size="4.6">4</text>
 <line x1="651.00" y1="482.00" x2="836.00" y2="482.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.35" y="480.30" font-size="4.6">27</text>
 <text x="671.50" y="480.30" font-size="4.3">ГОСТ 23360-78</text>
 <text x="713.50" y="480.30" font-size="4.5">Шпонка 8x7x40</text>
-<text x="795.73" y="480.30" font-size="4.6">1</text>
+<text x="830.73" y="480.30" font-size="4.6">1</text>
 <line x1="651.00" y1="488.00" x2="836.00" y2="488.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.35" y="486.30" font-size="4.6">28</text>
 <text x="671.50" y="486.30" font-size="4.3">ГОСТ 23360-78</text>
 <text x="713.50" y="486.30" font-size="4.5">Шпонка 10x8x45</text>
-<text x="795.73" y="486.30" font-size="4.6">1</text>
+<text x="830.73" y="486.30" font-size="4.6">1</text>
 <line x1="651.00" y1="494.00" x2="836.00" y2="494.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.35" y="492.30" font-size="4.6">29</text>
 <text x="671.50" y="492.30" font-size="4.3">ГОСТ 23360-78</text>
 <text x="713.50" y="492.30" font-size="4.5">Шпонка 14x9x50</text>
-<text x="795.73" y="492.30" font-size="4.6">1</text>
+<text x="830.73" y="492.30" font-size="4.6">1</text>
 <line x1="651.00" y1="500.00" x2="836.00" y2="500.00" stroke="#000" stroke-width="0.5"/>
 <text x="727.23" y="498.40" font-size="5">Прочие изделия</text>
 <line x1="651.00" y1="506.00" x2="836.00" y2="506.00" stroke="#000" stroke-width="0.35"/>
 <text x="664.73" y="504.30" font-size="4.6">1</text>
 <text x="713.50" y="504.30" font-size="4.5">Маслоуказатель</text>
-<text x="795.73" y="504.30" font-size="4.6">1</text>
-<text x="802.50" y="504.30" font-size="4.3">Покупное</text>
+<text x="830.73" y="504.30" font-size="4.6">1</text>
 <line x1="651.00" y1="512.00" x2="836.00" y2="512.00" stroke="#000" stroke-width="0.35"/>
 <text x="664.43" y="510.30" font-size="4.6">2</text>
 <text x="713.50" y="510.30" font-size="4.5">Пробка маслоналивного отверстия</text>
-<text x="795.73" y="510.30" font-size="4.6">1</text>
-<text x="802.50" y="510.30" font-size="4.3">Покупное</text>
+<text x="830.73" y="510.30" font-size="4.6">1</text>
 <line x1="651.00" y1="518.00" x2="836.00" y2="518.00" stroke="#000" stroke-width="0.35"/>
 <text x="663.66" y="516.30" font-size="4.6">10</text>
 <text x="713.50" y="516.30" font-size="4.5">Пробка сливного отверстия</text>
-<text x="795.73" y="516.30" font-size="4.6">1</text>
-<text x="802.50" y="516.30" font-size="4.3">Покупное</text>
+<text x="830.73" y="516.30" font-size="4.6">1</text>
 <line x1="651.00" y1="524.00" x2="836.00" y2="524.00" stroke="#000" stroke-width="0.5"/>
 <text x="731.82" y="522.40" font-size="5">Материалы</text>
 <line x1="651.00" y1="530.00" x2="836.00" y2="530.00" stroke="#000" stroke-width="0.35"/>
 <text x="713.50" y="528.30" font-size="4.5">Масло индустриальное И-Г-А-68</text>
-<text x="802.50" y="528.30" font-size="4.3">3 л</text>
 <line x1="651.00" y1="313.00" x2="651.00" y2="530.00" stroke="#000" stroke-width="0.5"/>
 <line x1="657.00" y1="313.00" x2="657.00" y2="530.00" stroke="#000" stroke-width="0.25"/>
 <line x1="661.00" y1="313.00" x2="661.00" y2="530.00" stroke="#000" stroke-width="0.25"/>
 <line x1="670.00" y1="313.00" x2="670.00" y2="530.00" stroke="#000" stroke-width="0.25"/>
 <line x1="712.00" y1="313.00" x2="712.00" y2="530.00" stroke="#000" stroke-width="0.25"/>
-<line x1="792.00" y1="313.00" x2="792.00" y2="530.00" stroke="#000" stroke-width="0.25"/>
-<line x1="801.00" y1="313.00" x2="801.00" y2="530.00" stroke="#000" stroke-width="0.25"/>
+<line x1="827.00" y1="313.00" x2="827.00" y2="530.00" stroke="#000" stroke-width="0.25"/>
 <line x1="836.00" y1="313.00" x2="836.00" y2="530.00" stroke="#000" stroke-width="0.5"/>
 <path d="M651.00 534.00L836.00 534.00L836.00 589.00L651.00 589.00Z" stroke="#000" stroke-width="0.7" fill="none"/>
 <line x1="651.00" y1="537.75" x2="713.00" y2="537.75" stroke="#000" stroke-width="0.35"/>

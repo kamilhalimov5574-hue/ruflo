@@ -1212,14 +1212,14 @@ SPEC_ROWS = [
 
 
 def draw_spec_table(cv, x0, y0):
-    """Таблица спецификации (ГОСТ 2.106, форма 1) шириной 185 мм.
+    """Таблица спецификации (ГОСТ 2.106, форма 1) шириной 185 мм,
+    без графы «Примечание» (её ширину занимает «Наименование»).
     (x0, y0) — левый верхний угол. Возвращает нижнюю границу таблицы."""
-    cols = [x0 + o for o in (0, 6, 10, 19, 61, 141, 150, 185)]
+    cols = [x0 + o for o in (0, 6, 10, 19, 61, 176, 185)]
     rh = 6.0
     y = y0
     cv.line(cols[0], y, cols[-1], y, w=0.7)
-    heads = ["", "", "Поз", "Обозначение", "Наименование",
-             "Кол.", "Примечание"]
+    heads = ["", "", "Поз", "Обозначение", "Наименование", "Кол."]
     for i, htxt in enumerate(heads):
         if htxt:
             cv.text(htxt, (cols[i] + cols[i + 1]) / 2, y + 5, size=4.2,
@@ -1232,7 +1232,7 @@ def draw_spec_table(cv, x0, y0):
                     align="center")
             y += rh
             continue
-        _, pos, desig, name, qty, note = item
+        _, pos, desig, name, qty, _note = item
         cv.line(cols[0], y + rh, cols[-1], y + rh, w=0.35)
         base = y + rh - 1.7
         if pos != "":
@@ -1244,8 +1244,6 @@ def draw_spec_table(cv, x0, y0):
         if qty != "":
             cv.text(str(qty), (cols[5] + cols[6]) / 2, base, size=4.6,
                     align="center")
-        if note:
-            cv.text(note, cols[6] + 1.5, base, size=4.3)
         y += rh
     for cx in cols:
         cv.line(cx, y0, cx, y, w=0.5 if cx in (cols[0], cols[-1]) else 0.25)
