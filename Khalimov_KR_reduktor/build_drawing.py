@@ -434,13 +434,17 @@ def draw_tech(cv, x, y):
     lines = [
         ("Технические характеристики:", True),
         ("1 Передаточное число – 2,094;", False),
-        ("2 Крутящий момент на выходном валу – 162,9 Н·м;", False),
-        ("3 Частота вращения выходного вала – 343,9 мин-1;", False),
-        ("4 Коэффициент полезного действия редуктора – 0,97;", False),
-        ("5 Объём масла – 3 л.", False),
-        ("6 Масло индустриальное И-Г-А-68 по ГОСТ 20799-88.", False),
-        ("7 Уровень масла контролировать по маслоуказателю.", False),
+        ("2 Модуль – 2 мм; зубья: шестерня 32, колесо 67;", False),
+        ("3 Межосевое расстояние – 99 мм;", False),
+        ("4 Крутящий момент на выходном валу – 162,9 Н·м;", False),
+        ("5 Частота вращения выходного вала – 343,9 мин-1;", False),
+        ("6 Коэффициент полезного действия редуктора – 0,97;", False),
+        ("7 Подшипники качения 306 и 308, установлены враспор;", False),
+        ("8 Объём масла – 3 л.", False),
+        ("9 Масло индустриальное И-Г-А-68 по ГОСТ 20799-88.", False),
+        ("10 Уровень масла контролировать по маслоуказателю.", False),
     ]
+
     # заголовок с подчёркиванием
     cv.text(lines[0][0], x, y + 6, size=6.5)
     wline = cv.text_w(lines[0][0], 6.5)
@@ -522,6 +526,7 @@ def draw_main(cv):
     cv.circle(FX, FY, 53, w=0.6, fill="white")          # фланец ⌀106
     cv.circle(FX, FY, 38, w=0.4)                        # ступень
     cv.circle(FX, FY, 10, w=0.35)                       # центр глухой крышки
+    cv.circle(FX, FY, 4.5, w=0.3)                       # центральное углубление
     cv.circle(FX, FY, 43, w=0.25, dash=DASH_CENTER)     # окружность болтов
     for a_deg in (15, 75, 135, 195, 255, 315):
         a = math.radians(a_deg)
@@ -544,7 +549,12 @@ def draw_main(cv):
         cv.circle(bx, by, 6.5, w=0.3)
     # выходной конец тихоходного вала ⌀32 со шпоночным пазом
     cv.circle(SX, SY, 16, w=0.5, fill="white")
-    cv.rect(SX - 5, SY - 16, SX + 5, SY - 11, w=0.4, fill="white")
+    cv.rect(SX - 5, SY - 15.2, SX + 5, SY - 11, w=0.4, fill="white")
+    # осевые риски на торце тихоходного вала
+    cv.line(SX - 23, SY, SX - 18, SY, w=0.25, dash=DASH_CENTER)
+    cv.line(SX + 18, SY, SX + 23, SY, w=0.25, dash=DASH_CENTER)
+    cv.line(SX, SY - 23, SX, SY - 18, w=0.25, dash=DASH_CENTER)
+    cv.line(SX, SY + 18, SX, SY + 23, w=0.25, dash=DASH_CENTER)
 
     # --- смотровой люк с пробкой на наклонной крышке ---
     # наклон между дугами: направление -33°, центр люка ≈ (68, 73)
@@ -560,10 +570,18 @@ def draw_main(cv):
     cv.poly(plate, w=0.5, close=True, fill="white")
     for u in (-22, 22):
         bx, by = on_lu(u, 2)
-        cv.circle(bx, by, 3.2, w=0.35)
+        cv.circle(bx, by, 4.2, w=0.3)
+        cv.poly(hex_pts(bx, by, 3.4, rot_deg=-33 + 30), w=0.35, close=True,
+                fill="white")
     # пробка-отдушина: стержень и накатная головка
     stem = [on_lu(10, 4), on_lu(18, 4), on_lu(18, 12), on_lu(10, 12)]
     cv.poly(stem, w=0.45, close=True, fill="white")
+    nut = [on_lu(8, 8), on_lu(20, 8), on_lu(20, 12), on_lu(8, 12)]
+    cv.poly(nut, w=0.4, close=True, fill="white")
+    for vv in (5.5, 7.0):
+        x1, y1 = on_lu(10, vv)
+        x2, y2 = on_lu(18, vv)
+        cv.line(x1, y1, x2, y2, w=0.25)
     cap = [on_lu(6, 12), on_lu(22, 12), on_lu(22, 18), on_lu(6, 18)]
     cv.poly(cap, w=0.5, close=True, fill="white")
     for u in (10, 14, 18):
@@ -592,7 +610,9 @@ def draw_main(cv):
     dip_xy = (MX(-104), MY(-48))
 
     # --- сливная пробка на передней стенке внизу справа ---
+    cv.circle(MX(128), MY(-78), 17, w=0.35)   # прилив (бобышка)
     cv.circle(MX(128), MY(-78), 14, w=0.4)
+    cv.circle(MX(128), MY(-78), 11.5, w=0.3)  # шайба пробки
     cv.poly(hex_pts(MX(128), MY(-78), 10, rot_deg=15), w=0.45,
             close=True, fill="white")
     cv.circle(MX(128), MY(-78), 5, w=0.35)
@@ -627,6 +647,20 @@ def draw_main(cv):
     balloon(cv, 20, MX(-103), MY(16), 46, 152, side="l", stack=3)
     # 23 штифт установочный
     balloon(cv, 23, MX(-84), MY(6), 46, 198, side="l")
+    # диаметры фланцев крышек подшипников
+    def cover_label(txt, tx, ty, px, py):
+        wt = cv.text_w(txt, 5)
+        x_end = tx + wt + 1.5 if px > tx else tx - 1.5
+        cv.rect(tx - 1.5, ty - 4.6, tx + wt + 1.5, ty + 1.8, w=0.1,
+                fill="white", stroke=False)
+        cv.text(txt, tx, ty, size=5)
+        leader(cv, px, py, [(x_end, ty - 1.5)], w=0.25)
+    cover_label("⌀122", 36, 98,
+                SX + 61 * math.cos(math.radians(140)),
+                SY - 61 * math.sin(math.radians(140)))
+    cover_label("⌀106", 330, 182,
+                FX + 53 * math.cos(math.radians(-52)),
+                SY - 53 * math.sin(math.radians(-52)))
     # подпись делительной окружности колеса
     cv.text("⌀134", 52, 64, size=5)
     cv.line(52, 66, 80, 66, w=0.3)
@@ -693,6 +727,10 @@ def draw_side(cv):
             z2 = z_face + direction * 8
             cv.rect(SX(min(z_face, z2)), SY(yc + half), SX(max(z_face, z2)),
                     SY(yc - half), w=0.35, fill="white")
+            zw = z_face + direction * 2.2
+            cv.rect(SX(min(z_face, zw)), SY(yc + half + 1.5),
+                    SX(max(z_face, zw)), SY(yc - half - 1.5), w=0.3,
+                    fill="white")
     # тихоходные крышки (болты М12, окружность ⌀102, углы 30..330 -> y=±25.5,±51)
     cover_bolts_side(108.5, +1, (51, -51))
     cover_bolts_side(-108.5, -1, (51, -51))
@@ -704,24 +742,30 @@ def draw_side(cv):
     cv.rect(SX(-110), SY(11), SX(110), SY(-11), w=0.5, fill="white")
     for bz in (-95, 95):
         cv.rect(SX(bz - 8), SY(20), SX(bz + 8), SY(11), w=0.35, fill="white")
+        cv.rect(SX(bz - 10), SY(13.5), SX(bz + 10), SY(11), w=0.3,
+                fill="white")
         cv.rect(SX(bz - 8), SY(-20), SX(bz + 8), SY(-11), w=0.35,
+                fill="white")
+        cv.rect(SX(bz - 10), SY(-11), SX(bz + 10), SY(-13.5), w=0.3,
                 fill="white")
 
     # --- выходные концы валов ---
     # быстроходный ⌀25 влево: z -96.5..-141.5, шпонка 8x7x40 сверху
     cv.rect(SX(-141.5), SY(-12.5), SX(-96.5), SY(12.5), w=0.5, fill="white")
     cv.line(SX(-141.5), SY(12.5), SX(-141.5), SY(9), w=0.4)   # фаска
+    cv.line(SX(-141.5), SY(-12.5), SX(-141.5), SY(-9), w=0.4)
     cv.rect(SX(-141.5), SY(15.2), SX(-101.5), SY(12.5), w=0.4, fill="white")
     # тихоходный ⌀32 вправо: z 108.5..158.5, шпонка 10x8x45 сверху
     cv.rect(SX(108.5), SY(-16), SX(158.5), SY(16), w=0.5, fill="white")
     cv.line(SX(158.5), SY(16), SX(158.5), SY(12), w=0.4)
+    cv.line(SX(158.5), SY(-16), SX(158.5), SY(-12), w=0.4)
     cv.rect(SX(113.5), SY(19), SX(158.5), SY(16), w=0.4, fill="white")
 
-    # --- маслоуказатель на торцевой стенке (головка щупа) ---
-    cv.poly([(SX(-15), SY(-36)), (SX(15), SY(-36)), (SX(0), SY(-53))],
-            w=0.4, close=True, fill="white")
-    cv.rect(SX(-3.5), SY(-33), SX(3.5), SY(-38), w=0.4, fill="white")
-    cv.circle(SX(0), SY(-29), 5.5, w=0.45, fill="white")
+    # --- маслоуказатель на торцевой стенке: головка щупа (шестигранник) ---
+    cv.poly(hex_pts(SX(0), SY(-42), 10, rot_deg=30), w=0.45, close=True,
+            fill="white")
+    cv.circle(SX(0), SY(-42), 6.5, w=0.4, fill="white")
+    cv.circle(SX(0), SY(-42), 2.4, w=0.3)
 
     # --- размеры вида слева ---
     # общая высота 200 (справа)
@@ -760,23 +804,30 @@ def draw_side(cv):
 # ----------------------------------------------------------------------------
 
 def _bearing(cv, CX, CY, xc, z_in, z_out, d, D, ball_r, pitch_r):
-    """Условное изображение шарикового подшипника в разрезе:
+    """Условное изображение шарикового подшипника в разрезе с фасками
+    на кольцах.
     xc — ось вала (модель x), z_in/z_out — торцы подшипника (модель z)."""
     zc = (z_in + z_out) / 2
+    za, zb = min(z_in, z_out), max(z_in, z_out)
     rin1, rin2 = d / 2, d / 2 + (D - d) * 0.28
     rout1, rout2 = D / 2 - (D - d) * 0.28, D / 2
-    for sgn in (-1, 1):
-        # внутреннее кольцо
-        cv.rect(CX(xc + sgn * rin1), CY(z_in + (0.8 if z_in < z_out else -0.8)),
-                CX(xc + sgn * rin2), CY(z_out - (0.8 if z_in < z_out else -0.8)),
-                w=0.4, fill="white")
-        # наружное кольцо
-        cv.rect(CX(xc + sgn * rout1), CY(z_in + 1.6 if z_in < z_out else z_in - 1.6),
-                CX(xc + sgn * rout2), CY(z_out - 1.6 if z_in < z_out else z_out + 1.6),
-                w=0.4, fill="white")
-        # шарик
-        cv.circle(CX(xc + sgn * pitch_r), CY(zc), ball_r, w=0.4, fill="white")
 
+    def chamfered(x1, x2, z1, z2, c):
+        pts = [(x1, z1 + c), (x1, z2 - c), (x1 + c, z2), (x2 - c, z2),
+               (x2, z2 - c), (x2, z1 + c), (x2 - c, z1), (x1 + c, z1)]
+        return [(CX(x), CY(z)) for x, z in pts]
+
+    for sgn in (-1, 1):
+        # внутреннее и наружное кольца с фасками по углам
+        cv.poly(chamfered(xc + sgn * rin1, xc + sgn * rin2,
+                          za + 0.8, zb - 0.8, 1.6), w=0.4, close=True,
+                fill="white")
+        cv.poly(chamfered(xc + sgn * rout1, xc + sgn * rout2,
+                          za + 1.6, zb - 1.6, 1.6), w=0.4, close=True,
+                fill="white")
+        # шарик
+        cv.circle(CX(xc + sgn * pitch_r), CY(zc), ball_r, w=0.4,
+                  fill="white")
 
 def draw_section(cv):
     CX = lambda x: 155 + x
@@ -848,6 +899,10 @@ def draw_section(cv):
                        (167, -95, 5), (-84, 95, 4), (-84, -95, 4),
                        (140, 95, 4), (140, -95, 4)]:
         cv.circle(CX(hx), CY(hz), hr, w=0.4)
+        cv.line(CX(hx - hr - 3), CY(hz), CX(hx + hr + 3), CY(hz), w=0.2,
+                dash=DASH_CENTER)
+        cv.line(CX(hx), CY(hz - hr - 3), CX(hx), CY(hz + hr + 3), w=0.2,
+                dash=DASH_CENTER)
 
     # --- валы (не штрихуются) ---
     # тихоходный: контур по ступеням ⌀32/⌀36/⌀40/⌀45
@@ -874,10 +929,15 @@ def draw_section(cv):
         (99 + 17, -37.5), (99 + 17, -60.5), (99 + 15, -60.5),
         (99 + 15, -79.5), (99 + 14, -79.5), (99 + 14, -96.5),
         (99 + 12.5, -96.5), (99 + 12.5, -140), (99 + 11, -141.5),
-        (99 - 11, -141.5),
+        (99 - 11, -141.5), (99 - 12.5, -140),
     ]
     cv.poly([(CX(x), CY(z)) for x, z in fast_shaft], w=0.55, close=True,
             fill="white")
+    # центровые отверстия на торцах валов
+    cv.poly([(CX(-2.6), CY(153.5)), (CX(2.6), CY(153.5)), (CX(0), CY(146))],
+            w=0.3, close=True)
+    cv.poly([(CX(99 - 2.6), CY(-141.5)), (CX(99 + 2.6), CY(-141.5)),
+             (CX(99), CY(-134))], w=0.3, close=True)
     # линия впадин шестерни ⌀59 и признак зубьев у венца
     for sgn in (-1, 1):
         cv.line(CX(99 + sgn * 29.5), CY(-37.5), CX(99 + sgn * 29.5),
@@ -898,6 +958,19 @@ def draw_section(cv):
         cv.hatch(wp, spacing=4.2, angle=-45, w=0.22)
     for sgn in (-1, 1):
         cv.line(CX(sgn * 64.5), CY(-35), CX(sgn * 64.5), CY(35), w=0.35)
+    # риски зубьев у торцов венца колеса и фаски на углах обода
+    for sgn in (-1, 1):
+        for zz in (-28, -19, -10, -1, 8, 17, 26):
+            cv.line(CX(sgn * 64.5), CY(zz), CX(sgn * 69), CY(zz + 4.5), w=0.3)
+        for zend in (-35, 35):
+            cv.line(CX(sgn * 69), CY(zend - (2.5 if zend > 0 else -2.5)),
+                    CX(sgn * 66.5), CY(zend), w=0.3)
+    # фаски на углах венца шестерни
+    for sgn in (-1, 1):
+        for zend in (-37.5, 37.5):
+            cv.line(CX(99 + sgn * 34),
+                    CY(zend - (2.5 if zend > 0 else -2.5)),
+                    CX(99 + sgn * 31.5), CY(zend), w=0.3)
     # делительные линии колеса ⌀134 / шестерни ⌀64
     for sgn in (-1, 1):
         cv.line(CX(sgn * 67), CY(-41), CX(sgn * 67), CY(41), w=0.3,
@@ -905,11 +978,32 @@ def draw_section(cv):
     cv.line(CX(99 - 32), CY(-42), CX(99 - 32), CY(42), w=0.3, dash=DASH_CENTER)
     cv.line(CX(99 + 32), CY(-42), CX(99 + 32), CY(42), w=0.3, dash=DASH_CENTER)
 
-    # --- манжеты (чёрные прямоугольники) ---
-    for xr in ((-26, -18), (18, 26)):
-        cv.rect(CX(xr[0]), CY(98.5), CX(xr[1]), CY(108.5), w=0.4, fill="black")
-    for xr in ((99 - 23.5, 99 - 14), (99 + 14, 99 + 23.5)):
-        cv.rect(CX(xr[0]), CY(-96.5), CX(xr[1]), CY(-86.5), w=0.4, fill="black")
+    # --- манжеты: стальной каркас, резиновая кромка, браслетная пружина ---
+    def seal(xs, xo, z_lo, z_hi, oil_low):
+        out = 1 if xo > xs else -1
+        zo = z_lo if oil_low else z_hi        # сторона масла (к полости)
+        zi = z_hi if oil_low else z_lo        # наружная сторона
+        span = zi - zo
+        wdt = abs(xo - xs)
+        # стальной каркас (наружная часть)
+        cv.rect(CX(xs + out * wdt * 0.55), CY(zo + span * 0.22),
+                CX(xo), CY(zi - span * 0.05), w=0.35, fill="white")
+        # резиновая кромка: клин от вала (масляная сторона) к каркасу
+        lip = [(xs, zo + span * 0.08),
+               (xs + out * 1.2, zo + span * 0.42),
+               (xo - out * 0.8, zo + span * 0.72),
+               (xo - out * 0.8, zi - span * 0.08),
+               (xs + out * wdt * 0.35, zi - span * 0.30),
+               (xs, zo + span * 0.38)]
+        cv.poly([(CX(x), CY(z)) for x, z in lip], w=0.35, close=True,
+                fill="black")
+        # браслетная пружина — кружок на тыльной стороне кромки
+        cv.circle(CX(xs + out * wdt * 0.42), CY(zo + span * 0.66), 1.4,
+                  w=0.3, fill="white")
+    seal(-18, -26, 98.5, 108.5, True)      # тихоходная, сторона +z
+    seal(18, 26, 98.5, 108.5, True)
+    seal(99 - 14, 99 - 23.5, -96.5, -86.5, False)   # быстроходная, сторона -z
+    seal(99 + 14, 99 + 23.5, -96.5, -86.5, False)
 
     # --- подшипники 308 и 306 (условно, без штриховки) ---
     _bearing(cv, CX, CY, 0, 68.5, 91.5, 40, 90, 7.0, 32.5)
@@ -917,24 +1011,55 @@ def draw_section(cv):
     _bearing(cv, CX, CY, 99, 60.5, 79.5, 30, 72, 5.8, 25.5)
     _bearing(cv, CX, CY, 99, -79.5, -60.5, 30, 72, 5.8, 25.5)
 
-    # шпоночные пазы (условно, как на примере): выходной конец тихоходного
-    def slot(cx_model, z1, z2, half_w):
-        """Паз длиной от z1 до z2, шириной 2*half_w, торцы полукруглые."""
-        pts = [(CX(cx_model - half_w), CY(z1 + half_w)),
-               (CX(cx_model - half_w), CY(z2 - half_w))]
-        for k in range(1, 8):  # нижний (по листу) полукруг
-            a = math.radians(180 - k * 180 / 8)
+    # болты крышек подшипников в плоскости разреза (М12): головка, шайба,
+    # стержень с резьбой — крайние болты окружностей ⌀102 и ⌀86
+    def cover_bolt(xb, z_face, z_dir):
+        # шайба
+        cv.rect(CX(xb - 11), CY(z_face), CX(xb + 11),
+                CY(z_face + z_dir * 2.0), w=0.3, fill="white")
+        # головка М12 (s=19, k=7.5)
+        cv.rect(CX(xb - 9.5), CY(z_face + z_dir * 2.0), CX(xb + 9.5),
+                CY(z_face + z_dir * 9.5), w=0.4, fill="white")
+        # стержень сквозь крышку в корпус
+        cv.rect(CX(xb - 6), CY(z_face + z_dir * 2.0), CX(xb + 6),
+                CY(z_face - z_dir * 20), w=0.35, fill="white")
+        # резьба: тонкие линии внутреннего диаметра
+        for sx in (-5.1, 5.1):
+            cv.line(CX(xb + sx), CY(z_face - z_dir * 2),
+                    CX(xb + sx), CY(z_face - z_dir * 19), w=0.2)
+    cover_bolt(-51, 108.5, 1)    # тихоходная проходная крышка
+    cover_bolt(51, 108.5, 1)
+    cover_bolt(-51, -108.5, -1)  # тихоходная глухая крышка
+    cover_bolt(51, -108.5, -1)
+    cover_bolt(99 - 43, -96.5, -1)  # быстроходная проходная крышка
+    cover_bolt(99 + 43, -96.5, -1)
+    cover_bolt(99 - 43, 96.5, 1)    # быстроходная глухая крышка
+    cover_bolt(99 + 43, 96.5, 1)
+
+    # шпоночные пазы: на выходных концах — открытые к торцу, с полукруглым
+    # дном; у колеса — шпонка с торцевыми линиями и паз ступицы
+    def slot_open(cx_model, z_tip, z_center, half_w):
+        """Паз от торца z_tip до полукруглого дна с центром в z_center."""
+        inward = 1 if z_center > z_tip else -1
+        pts = [(CX(cx_model - half_w), CY(z_tip)),
+               (CX(cx_model - half_w), CY(z_center))]
+        for k in range(1, 8):
+            if inward > 0:
+                a = math.radians(180 - k * 180 / 8)
+            else:
+                a = math.radians(180 + k * 180 / 8)
             pts.append((CX(cx_model + half_w * math.cos(a)),
-                        CY(z2 - half_w + half_w * math.sin(a))))
-        pts.append((CX(cx_model + half_w), CY(z1 + half_w)))
-        for k in range(1, 8):  # верхний полукруг
-            a = math.radians(-k * 180 / 8)
-            pts.append((CX(cx_model + half_w * math.cos(a)),
-                        CY(z1 + half_w + half_w * math.sin(a))))
-        cv.poly(pts, w=0.35, close=True, fill="white")
-    slot(0, 112, 150, 5)        # тихоходный выход ⌀32, шпонка 10x8
-    slot(99, -136, -102, 4)     # быстроходный выход ⌀25, шпонка 8x7
-    slot(0, -25, 25, 7)         # колесо на тихоходном валу, шпонка 14x9
+                        CY(z_center + half_w * math.sin(a))))
+        pts.append((CX(cx_model + half_w), CY(z_center)))
+        pts.append((CX(cx_model + half_w), CY(z_tip)))
+        cv.poly(pts, w=0.35, close=False)
+    slot_open(0, 151, 113.5, 5)      # тихоходный выход ⌀32, шпонка 10x8x45
+    slot_open(99, -139, -104, 4)     # быстроходный выход ⌀25, шпонка 8x7x40
+    # шпонка колеса 14x9x50 и паз ступицы (линии паза до торцов ступицы)
+    cv.rect(CX(-7), CY(-25), CX(7), CY(25), w=0.35, fill="white")
+    for sx in (-7, 7):
+        cv.line(CX(sx), CY(-35), CX(sx), CY(-25), w=0.3)
+        cv.line(CX(sx), CY(25), CX(sx), CY(35), w=0.3)
 
     # --- осевые линии ---
     cv.line(CX(0), CY(-118), CX(0), CY(168), w=0.3, dash=DASH_CENTER)
@@ -963,6 +1088,8 @@ def draw_section(cv):
     cv.arrow(80, CY(35), 270)
     cv.rect(70, CY(0) - 5, 81, CY(0) + 5, w=0.1, fill="white", stroke=False)
     cv.text("70", 75.5, CY(0), size=5, align="center", rot=90)
+    # ширина корпуса по z (220) — слева
+    dim_v(cv, 29, CY(-110), CY(110), "220", CX(-118), CX(-118))
 
     # --- посадки и диаметры (подписи с выносками) ---
     def fit_label(txt, tx, ty, px, py):
@@ -994,7 +1121,9 @@ def draw_section(cv):
     balloon(cv, 11, CX(44), CY(102), 382, 566, side="r")    # крышка 308 с манжетой
     # левая сторона
     balloon(cv, 12, CX(-40), CY(-102), 52, 296, side="l")   # крышка 308 глухая
-    balloon(cv, 15, CX(-22), CY(104), 52, 548, side="l")    # манжета 36
+    leader(cv, CX(-22), CY(104), [(118, 542), (52, 548)])  # манжета 36 (в обход болта)
+    cv.line(30, 548, 52, 548, w=0.35)
+    cv.text("15", 31.5, 546.6, size=DIM_SIZE)
     # 29 шпонка колеса — полка в полости слева вверху
     balloon(cv, 29, CX(-6), CY(8), 104, 368, side="r")
 
