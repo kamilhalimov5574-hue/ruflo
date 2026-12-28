@@ -1524,6 +1524,7 @@ CONTENT = [
 ]
 
 def main():
+    CONTENT[:] = [(b[0], b[1], b[2], b[3], [], b[5]) if b[0] == "step" else b for b in CONTENT]
     tmp = OUT_PDF + ".pass1.pdf"
     build_pdf(CONTENT, {}, path=tmp)
     pages = find_heading_pages(tmp)
